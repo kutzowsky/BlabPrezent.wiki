@@ -7,6 +7,7 @@ Bot do obsługi loterii mikołajkowej w pewnym serwisie mikroblogowym napisany w
 3. Zbieranie potwierdzeń wysyłki i odbioru.
 4. Zamknięcie loterii, gdy wszyscy otrzymają swoje prezenty.
 
+Strona ta zawiera informacje dla administratora. Jeśli jesteś uczestnikiem i szukasz instrukcji z regulaminem, to kliknij tu.
 
 # Technikalia
 
@@ -29,7 +30,7 @@ Bot pobierający co pewien ustalony interwał i parsujący stronę WWW w poszuki
 ## Obsługa loterii
 Głównym punktem wejściowym jest `bp.py`.
 
-Przyjmuje parametry
+Parametry
 * `bot` - start bota nasłuchującego na komendy,
 * `draw` - losowanie przydziału prezentów,
 * `send-assignments` - wysłanie przydziałów po losowaniu
@@ -40,7 +41,10 @@ Obsługę można podzielić na następujące kroki
 3. Zatrzymanie bota, gdy lista uczestników będzie kompletna
 4. Losowanie kto komu wysyła prezent: `bp.py draw`
 5. Wysłanie każdemu jego przydziału: `bp.py send-assignments`
-6. Zamknięcie listy przez wpis w pliku konfiguracyjnym. Tym samym przełączenie bota w tryb zbierania potwierdzeń wysyłki/odbioru.
+6. Zamknięcie listy przez wpis w pliku konfiguracyjnym (`participant_list_open = false`). Tym samym przełączenie bota w tryb zbierania potwierdzeń wysyłki/odbioru.
 7. Ponowny start bota, ale z zamkniętą listą użytkowników: `bp.py bot` (jak w 2)
 8. Zakończenie loterii, gdy wszystkie prezenty dotrą do adresatów.
+
+## Komendy bota
+Patrz: instrukcja uczestnika na Github Pages.
 
