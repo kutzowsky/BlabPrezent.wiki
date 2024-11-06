@@ -13,5 +13,34 @@ Bot do obsługi loterii mikołajkowej w pewnym serwisie mikroblogowym napisany w
 ## Wymagania
 * Python 3.x (w momencie pisania tego tekstu projekt był testowany na wersji 3.13),
 * SQLite,
+* konto użytkownika w serwisie mikroblogowym,
 * serwer do hostowania (przykładowy woorkbook Ansible konfigurujący Debiana jest w katlogu `infra`),
-* (opcjonalnie) [Supervisor](http://supervisord.org) do uruchamiania bota, restartów w razie błędów itd.
+* (opcjonalnie) [Supervisor](http://supervisord.org) do uruchamiania bota, restartów w razie błędów itd. (przykładowy plik konfiguracyjny w `infra`)
+
+## Tryby działania
+Tryb działania ustawia się parametrem `mode` pliku konfiguracyjnym. Dopuszczalne wartości to `xmpp` i `www`.
+
+### XMPP
+Bot może łączyć się z serwerem XMPP i czekać na wiadomości z powiadomieniami od bota serwisu mikroblogowego. W tym celu wymagane jest konto na serwerze XMPP. Tryb używany w pierwszych edycjach ale jako, że jabberowy bot serwisu nie zawsze działa, wprowadzony został też tryb `www`
+
+### WWW
+Bot pobierający co pewien ustalony interwał i parsujący stronę WWW w poszukiwaniu wiadomości. Używany od kilku lat w ostatnich edycjach. Mniej interaktywny (użytkownik musi chwilę poczekać na odpowiedź) i zależny od kodu HTML (który zmienia się stosunkowo rzadko), ale kompletnie nie zależy od tego, czy powiadomienia XMPP działają, czy nie.
+
+## Obsługa loterii
+Głównym punktem wejściowym jest `bp.py`.
+
+Przyjmuje parametry
+* `bot` - start bota nasłuchującego na komendy,
+* `draw` - losowanie przydziału prezentów,
+* `send-assignments` - wysłanie przydziałów po losowaniu
+
+Obsługę można podzielić na następujące kroki
+1. Wybór trybu bota, konfiguracja odpowiednich danych dostępowych
+2. Start bota z otwartą listą użytkowników: `bp.py bot` (np. z użyciem Supervisor)
+3. Zatrzymanie bota, gdy lista uczestników będzie kompletna
+4. Losowanie kto komu wysyła prezent: `bp.py draw`
+5. Wysłanie każdemu jego przydziału: `bp.py send-assignments`
+6. Zamknięcie listy przez wpis w pliku konfiguracyjnym. Tym samym przełączenie bota w tryb zbierania potwierdzeń wysyłki/odbioru.
+7. Ponowny start bota, ale z zamkniętą listą użytkowników: `bp.py bot` (jak w 2)
+8. Zakończenie loterii, gdy wszystkie prezenty dotrą do adresatów.
+
