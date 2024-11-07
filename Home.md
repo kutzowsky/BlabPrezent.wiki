@@ -18,6 +18,14 @@ Strona ta zawiera informacje dla administratora. Jeśli jesteś uczestnikiem i s
 * serwer do hostowania (przykładowy woorkbook Ansible konfigurujący Debiana jest w katlogu `infra`),
 * (opcjonalnie) [Supervisor](http://supervisord.org) do uruchamiania bota, restartów w razie błędów itd. (przykładowy plik konfiguracyjny w `infra`)
 
+## Funkcje
+* zbieranie danych chętnych uczestników i zapisywanie ich w bazie,
+* losowanie kto komu robi prezent,
+* przesłanie danych użytkownika, któremu robi się prezent,
+* zbieranie potwierdzeń wysyłki/odbioru,
+* powiadomienie nadawcy/odbiorcy, że prezent został odebrany/wysłany,
+* przekazanie linka do śledzenia przesyłki, gdy wysyłający go poda przy potwierdzeniu wysłania.
+
 ## Tryby działania
 Tryb działania ustawia się parametrem `mode` pliku konfiguracyjnym. Dopuszczalne wartości to `xmpp` i `www`.
 
@@ -47,4 +55,8 @@ Obsługę można podzielić na następujące kroki
 
 ## Komendy bota
 Patrz: instrukcja uczestnika na Github Pages.
+
+## Informacje dodatkowe
+* Licencja: GNU Affero General Public License v3.0
+* Przez jakiś czas wersjonowałem wydania, ale od tego odszedłem. Najciekawszą informacją są tagi w repozytorium, którymi oznaczyłem jaka wersja kodu została użyta w danej edycji.
 
