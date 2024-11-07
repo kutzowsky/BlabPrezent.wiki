@@ -59,4 +59,5 @@ Patrz: instrukcja uczestnika na Github Pages.
 ## Informacje dodatkowe
 * Licencja: GNU Affero General Public License v3.0
 * Przez jakiś czas wersjonowałem wydania, ale od tego odszedłem. Najciekawszą informacją są tagi w repozytorium, którymi oznaczyłem jaka wersja kodu została użyta w danej edycji.
+* Wszystkie teksty jakimi bot odpowiada użytkownikowi znajdują się w `strings.toml`.
 
