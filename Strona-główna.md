@@ -7,15 +7,15 @@ Bot do obsługi loterii mikołajkowej w pewnym serwisie mikroblogowym napisany w
 3. Zbieranie potwierdzeń wysyłki i odbioru.
 4. Zamknięcie loterii, gdy wszyscy otrzymają swoje prezenty.
 
-Strona ta zawiera informacje dla administratora. Jeśli jesteś uczestnikiem i szukasz instrukcji z regulaminem, to kliknij tu.
+Strona ta zawiera informacje dla administratora. Jeśli jesteś uczestnikiem i szukasz regulaminu oraz instrukcji, to [kliknij tu](https://kutzowsky.github.io/BlabPrezent/).
 
 # Technikalia
 
 ## Wymagania
 * Python 3.x (w momencie pisania tego tekstu projekt był testowany na wersji 3.13),
-* SQLite,
 * konto użytkownika w serwisie mikroblogowym,
 * serwer do hostowania (przykładowy woorkbook Ansible konfigurujący Debiana jest w katlogu `infra`),
+* (opcjonalnie) SQLite do ręcznej edycji bazy danych w razie potrzeby,
 * (opcjonalnie) [Supervisor](http://supervisord.org) do uruchamiania bota, restartów w razie błędów itd. (przykładowy plik konfiguracyjny w `infra`)
 
 ## Funkcje
